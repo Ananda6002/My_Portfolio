@@ -8,7 +8,7 @@ const contactSchema = z.object({
 });
 
 export const submitContactMessage = createServerFn({ method: "POST" })
-  .inputValidator((data: unknown) => contactSchema.parse(data))
+  .validator((data: unknown) => contactSchema.parse(data))
   .handler(async ({ data }) => {
     const serviceRoleKey = process.env["SUPABASE_SERVICE_ROLE_KEY"];
     const supabaseUrl =
